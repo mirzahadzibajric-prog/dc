@@ -1,0 +1,25 @@
+DISPECERSKI CENTAR – ANDROID APLIKACIJA
+
+Ovaj paket sadrzi Android projekat koji se kompajlira u instalacioni APK.
+APK je WebView klijent: Flask aplikacija i SQLite baza ostaju na kancelarijskom racunaru.
+
+POKRETANJE SERVERA
+1. Na kancelarijskom racunaru raspakujte paket i pokrenite POKRENI_ZA_MOBITEL.bat.
+2. Dozvolite Pythonu pristup privatnoj mrezi u Windows Firewall-u.
+3. Telefon i racunar povežite na istu Wi-Fi mrezu.
+4. IP racunara provjerite komandom ipconfig. Trenutno je kao pocetna adresa u APK-u upisana http://192.168.1.94:5000; ako se IP promijenio, unesite novu adresu u aplikaciji.
+
+IZRADA APK-A PREKO GITHUB ACTIONS
+1. Kreirajte privatni GitHub repozitorij i postavite sadrzaj ovog paketa (ne postavljajte stvarnu bazu podataka ili korisnicke dokumente u javni repozitorij).
+2. U repozitoriju otvorite Actions > Build Android APK > Run workflow.
+3. Kada se posao zavrsi, otvorite njegov Summary i preuzmite artifact "Dispecerski-Centar-Android-APK".
+4. Raspakujte artifact, prebacite app-debug.apk na Android telefon i instalirajte ga. Ako Android pita, dozvolite instalaciju iz tog izvora.
+
+KORISTENJE
+- Prvi put unesite adresu servera, npr. http://192.168.1.94:5000.
+- Adresa se pamti na telefonu. U meniju aplikacije postoji "Promijeni adresu servera" i "Osvježi".
+- Prijava je ista kao u web aplikaciji. Podrzani su pregled, navigacija i odabir fajlova za upload.
+- Racunar/server mora ostati ukljucen. APK ne pokrece Flask server i ne sadrzi bazu.
+
+NAPOMENA O SIGURNOSTI
+Ovaj testni APK koristi HTTP i namijenjen je samo pouzdanoj privatnoj LAN/Wi-Fi mrezi. Nemojte ga koristiti za javni internet bez HTTPS-a i odgovarajucih sigurnosnih postavki.
