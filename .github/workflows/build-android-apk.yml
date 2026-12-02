@@ -27,10 +27,7 @@ jobs:
       - name: Podesi Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: |
-            platform-tools
-            platforms;android-35
-            build-tools;35.0.0
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Podesi Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
@@ -40,10 +37,14 @@ jobs:
       - name: Provjeri strukturu projekta
         run: |
           echo "Provjera Android projekta"
+          echo "Glavni folder:"
           ls -la
+          echo "Android app folder:"
           ls -la app
+          test -f settings.gradle.kts
           test -f app/build.gradle.kts
           test -f app/src/main/AndroidManifest.xml
+          test -f app/src/main/java/com/dispecerski/centar/MainActivity.kt
 
       - name: Izgradi Android APK
         run: gradle assembleDebug
